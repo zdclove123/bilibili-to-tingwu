@@ -1,0 +1,12 @@
+{
+  "name": "bilibili-to-tingwu",
+  "version": "1.0.0",
+  "description": "B站视频/合集自动导入通义听悟转写",
+  "scripts": {
+    "import": "node tingwu_import.js"
+  },
+  "dependencies": {
+    "ws": "^8.16.0"
+  },
+  "license": "MIT"
+}
