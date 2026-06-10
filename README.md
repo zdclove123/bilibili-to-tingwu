@@ -22,7 +22,7 @@ B站视频/合集 → 通义听悟 自动导入工具
 ## 安装
 
 ```bash
-git clone https://github.com/your-username/bilibili-to-tingwu.git
+git clone https://github.com/zdclove123/bilibili-to-tingwu.git
 cd bilibili-to-tingwu
 npm install
 ```
@@ -31,25 +31,53 @@ npm install
 
 ### 方式一：作为 AI Skill 使用（推荐）
 
-将 `SKILL.md` 放到你的 AI 工具的 skills 目录：
+#### Claude Code
 
-**Claude Code**：
 ```bash
-# 全局 skill
-cp SKILL.md ~/.claude/skills/bilibili-to-tingwu/SKILL.md
+# 克隆并安装
+git clone https://github.com/zdclove123/bilibili-to-tingwu.git
+cd bilibili-to-tingwu
+npm install
 
-# 或项目级 skill
-mkdir -p .claude/skills/bilibili-to-tingwu
-cp SKILL.md .claude/skills/bilibili-to-tingwu/SKILL.md
+# 复制 skill 到全局目录
+mkdir -p ~/.claude/skills/bilibili-to-tingwu
+cp SKILL.md ~/.claude/skills/bilibili-to-tingwu/
+cp tingwu_import.js ~/.claude/skills/bilibili-to-tingwu/
 ```
 
-然后直接对 AI 说：
-```
-https://www.bilibili.com/video/BV1xxx/
-```
-AI 会自动识别并获取直链。
+然后直接对 Claude 说 B站链接即可。
 
-说「导入」或「自动导入」会自动导入听悟。
+#### Cursor
+
+```bash
+# 克隆并安装
+git clone https://github.com/zdclove123/bilibili-to-tingwu.git
+cd bilibili-to-tingwu
+npm install
+
+# 复制规则文件
+mkdir -p .cursor/rules
+cp SKILL.md .cursor/rules/
+```
+
+#### 其他 AI 工具
+
+把 `SKILL.md` 的内容作为 **system prompt** 或 **自定义指令** 即可。
+
+### 使用流程
+
+```
+用户：https://www.bilibili.com/video/BV1xxx/
+AI：  [自动获取直链，输出链接文件]
+
+用户：导入
+AI：  [自动启动导入 + 验证]
+```
+
+支持的操作：
+- 直接发 B站链接 → 获取 CDN 直链
+- 说「导入」或「自动导入」→ 自动导入听悟
+- 支持单视频、分P、合集、b23.tv 短链
 
 ### 方式二：手动调用脚本
 
